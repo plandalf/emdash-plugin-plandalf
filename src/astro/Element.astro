@@ -1,0 +1,27 @@
+---
+import { getPluginSettings } from "emdash";
+import { element, id } from "emdash-plugin-plandalf";
+interface Props { node: Record<string, unknown> }
+const { node } = Astro.props;
+const settings = await getPluginSettings(id);
+const shop = (settings.shop ?? {}) as Record<string, unknown>;
+const item = Astro.url.pathname.startsWith("/_emdash") ? null :
+    element(node, { ...shop, disabled: settings.disabled });
+const locals = Astro.locals as App.Locals & { plandalfLoaded?: boolean };
+const load = item && shop.every !== true && !locals.plandalfLoaded;
+if (load) locals.plandalfLoaded = true;
+---
+{item?.kind === "buy" && (
+    <div style={`margin: 1em 0; text-align: ${item.align}`}>
+        <button type="button" class={item.css}
+            style="float:none;background:#12645d;color:white;padding:.7em 1.3em;border:0;border-radius:4px;cursor:pointer"
+            data-plandalf-present={item.link} data-plandalf-mode={item.mode}
+            data-plandalf-frame={item.frame} data-plandalf-size={item.size}
+            data-plandalf-apply-promo={item.timer}>{item.label}</button>
+    </div>
+)}
+{item?.kind === "checkout" && (
+    <div style="isolation: isolate; width: 100vw; max-width: 100%" data-plandalf-mount={item.link} data-plandalf-mode={item.mode}></div>
+)}
+{item?.kind === "timer" && <div data-plandalf-promo={item.timer} data-plandalf-frame={item.frame}></div>}
+{load && item && <script is:inline async src={item.src}></script>}

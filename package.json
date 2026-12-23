@@ -1,0 +1,44 @@
+{
+  "name": "emdash-plugin-plandalf",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Buy buttons, inline Checkouts and Deadline timers for EmDash.",
+  "keywords": [
+    "emdash",
+    "emdash-plugin",
+    "plandalf"
+  ],
+  "repository": "github:plandalf/emdash-plugin-plandalf",
+  "exports": {
+    ".": {
+      "types": "./build/index.d.ts",
+      "import": "./build/index.js"
+    },
+    "./astro": "./src/astro/index.ts"
+  },
+  "files": [
+    "build",
+    "src/astro",
+    "icon.png",
+    "CHANGELOG.md"
+  ],
+  "peerDependencies": {
+    "astro": "^7.5.0",
+    "emdash": "^1.8.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@emdash-cms/blocks": "^1.8.0",
+    "@types/node": "^24.0.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit && astro check --tsconfig tsconfig.astro.json --minimumSeverity error",
+    "lint": "prettier --check src/**/*.ts src/*.ts test.mjs package.json",
+    "test": "npm run build && npm run typecheck && npm run lint && node --test test.mjs",
+    "pack:release": "npm run test && mkdir -p dist && npm pack --pack-destination dist"
+  }
+}

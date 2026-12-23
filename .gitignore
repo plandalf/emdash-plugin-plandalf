@@ -1,0 +1,5 @@
+.sandbox/
+dist/
+build/
+.astro/
+node_modules
